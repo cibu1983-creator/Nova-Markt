@@ -172,19 +172,126 @@ button{color:inherit}.glass{
 @media(max-width:640px){
   .topbar{left:8px;right:8px;top:max(8px,env(safe-area-inset-top));height:54px}.brand{font-size:18px}.navbtn{padding:8px 9px;font-size:10px}.hud{left:8px;top:72px;width:calc(100vw - 16px);padding:9px}.filters{margin-top:7px}.legend{display:none}.statusHud{left:8px;bottom:142px;max-width:calc(100vw - 170px);padding:7px 8px}.statusHud .hideMob{display:none}.controls{right:8px}.tapHint{display:none}.drawer{width:100vw}.drawerActions{grid-template-columns:1fr}.products{gap:7px}
 }
+
+/* Accessible catalogue is the default; the original 2D world is an optional view. */
+body[data-view="catalog"] .stage,body[data-view="catalog"] .hud,body[data-view="catalog"] .legend,body[data-view="catalog"] .statusHud,body[data-view="catalog"] .controls,body[data-view="catalog"] .tapHint{display:none}
+body[data-view="map"] #catalog{display:none}
+.topbar{background:#1b1d21;max-width:1380px;margin-inline:auto}
+.topnav{align-items:center}
+.navbtn,.viewSwitch{min-height:44px;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.viewSwitch{border:1px solid #656870;background:#272a30;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:750;cursor:pointer;white-space:nowrap}
+.viewSwitch:hover,.viewSwitch:focus-visible{background:#383c43}
+.catalog{max-width:1380px;margin:auto;padding:100px 24px max(36px,env(safe-area-inset-bottom));}
+.catalog h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-1.3px;margin:0 0 8px}
+.catalog p{line-height:1.55;color:#c6c6c8;margin:0}
+.catalogHero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+.catalogEyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:#ff987e;font-weight:800;margin-bottom:9px}
+.catalogActions{display:flex;gap:10px;flex-wrap:wrap}
+.catalogAction{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 17px;border-radius:12px;background:#282b31;border:1px solid #51545d;color:#fff;text-decoration:none;font-weight:750;font-size:14px}
+.catalogAction.primary{background:#ff795b;color:#171313;border-color:#ff795b}
+.catalogPanel{background:#1c1e22;border:1px solid #383b42;border-radius:18px;padding:18px;margin-bottom:22px}
+.catalogSearch{display:flex;align-items:center;gap:10px}
+.catalogSearch input{width:100%;min-width:0;background:#111216;color:#fff;border:1px solid #666a72;border-radius:12px;padding:14px;min-height:50px;font-size:16px}
+.catalogSearch input::placeholder{color:#aaaeb5}
+.catalogSearch button,.catalogReset,.catalogMore{background:#2b2e35;border:1px solid #666a72;color:#fff;border-radius:12px;padding:12px 15px;min-height:44px;cursor:pointer;font-weight:700}
+.catalogCategories{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.catalogChip,.catalogTab{border:1px solid #50535c;background:#24262c;border-radius:12px;color:#e5e5e7;padding:10px 14px;min-height:44px;cursor:pointer;font-size:14px;font-weight:700}
+.catalogChip[aria-pressed="true"],.catalogTab[aria-pressed="true"]{background:#ff795b;border-color:#ff795b;color:#171313}
+.catalogToolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.catalogTabs{display:flex;gap:8px;flex-wrap:wrap}
+.catalogSort{display:flex;gap:8px;align-items:center;font-size:13px;color:#d0d0d3}
+.catalogSort select{font:inherit;color:#fff;background:#23252a;border:1px solid #666a72;border-radius:10px;padding:10px;min-height:44px}
+.catalogCount{font-size:14px;color:#c6c6c8;margin-bottom:14px}
+.catalogGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.catalogCard{display:flex;flex-direction:column;min-width:0;text-align:left;background:#1d1f24;border:1px solid #3e4148;border-radius:16px;overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s;cursor:pointer;padding:0;color:#f7f4ef}
+.catalogCard:hover{border-color:#ff795b;transform:translateY(-2px)}
+.catalogPic{aspect-ratio:4/3;width:100%;background:#292c32;color:#b9bdc5;display:grid;place-items:center;overflow:hidden;position:relative;font-size:14px}
+.catalogPic img{width:100%;height:100%;object-fit:cover}
+.catalogPic.shopPic img{object-fit:contain;padding:22px}
+.catalogPic.shopPic{background:linear-gradient(145deg,#353940,#212329)}
+.catalogInitial{font-size:40px;font-weight:850;color:#ffb39e}
+.catalogCardBody{width:100%;padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.catalogPrice{font-size:21px;font-weight:850;letter-spacing:-.4px;color:#fff}
+.catalogName{font-size:16px;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
+.catalogMeta{font-size:13px;color:#c1c3c9;overflow-wrap:anywhere}
+.catalogTag{font-size:12px;font-weight:700;color:#e2c5bd}
+.catalogLink{margin-top:auto;padding-top:6px;color:#ff9a80;font-size:13px;font-weight:750}
+.catalogEmpty{grid-column:1/-1;background:#1d1f24;border:1px dashed #646872;border-radius:16px;padding:32px;text-align:center}
+.catalogEmpty h2{margin:0 0 8px;font-size:21px}
+.catalogEmpty button{margin-top:14px}
+.catalogMore{display:block;margin:20px auto 0}
+.catalogFooter{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;color:#c6c6c8;font-size:13px}
+.catalogFooter a{text-underline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb49f;outline-offset:3px}
+.drawer .action{min-height:44px;font-size:14px;display:flex;justify-content:center;align-items:center}
+.drawer .closeDrawer{width:44px;height:44px;flex:none}
+.drawer .drawerIntro{font-size:15px}
+.drawer .drawerMeta,.drawer .productInfo small{font-size:12px}
+.drawer .productInfo b{font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.drawer .productInfo strong{font-size:17px}
+.drawer .badge{font-size:10px;width:auto;height:auto}
+@media(max-width:640px){
+ .topbar{gap:5px;padding:5px 7px}.brand{font-size:16px}.topnav{gap:5px}.topnav .standNav{display:none}.viewSwitch,.navbtn{font-size:12px;padding:7px 8px}
+ .catalog{padding:82px 14px 30px}.catalogHero{align-items:stretch;flex-direction:column;gap:14px;margin-bottom:16px}
+ .catalogActions{display:grid;grid-template-columns:1fr 1fr}.catalogAction{font-size:13px;padding:10px 6px}
+ .catalogPanel{padding:12px}.catalogChip{padding:8px 10px;font-size:13px}.catalogSearch{gap:7px}
+ .catalogSearch button{padding:9px}.catalogGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .catalogCardBody{padding:10px}.catalogName{font-size:14px}.catalogPrice{font-size:19px}.catalogMeta,.catalogLink{font-size:12px}
+ .catalogToolbar{gap:10px}.catalogSort{width:100%;justify-content:space-between}.catalogSort select{max-width:65%}
+}
+@media(max-width:350px){.catalogGrid{grid-template-columns:1fr}.brand{font-size:15px}.topnav{gap:3px}.viewSwitch,.navbtn{padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
-<body>
+<body data-view="catalog">
 <header class="topbar glass">
   <a class="brand" href="basar.html">dein<span>basar</span>.de</a>
   <div class="topnav">
     <a class="navbtn desktopOnly" href="sicherheit.html">Sicher handeln</a>
+    <button class="viewSwitch" id="viewSwitch" type="button" aria-pressed="false">2D-Karte</button>
     <a class="navbtn" href="konto.html">Konto</a>
-    <a class="navbtn primary" href="haendler.html">Stand eröffnen</a>
+    <a class="navbtn primary standNav" href="haendler.html">Stand eröffnen</a>
   </div>
 </header>
 
-<main class="stage">
+<main id="catalog" class="catalog">
+  <section class="catalogHero" aria-labelledby="catalogTitle">
+    <div><div class="catalogEyebrow">Dein digitaler Marktplatz</div><h1 id="catalogTitle">Entdecke deinen Basar</h1><p>Finde Artikel, stöbere durch Stände oder verkaufe selbst.</p></div>
+    <div class="catalogActions"><a class="catalogAction primary" href="verkaufen.html">+ Anzeige aufgeben</a><a class="catalogAction" href="haendler.html">Stand eröffnen</a></div>
+  </section>
+  <section class="catalogPanel" aria-label="Suche und Kategorien">
+    <form class="catalogSearch" id="catalogSearchForm" role="search">
+      <input id="catalogSearch" type="search" aria-label="Artikel, Stand oder Ort suchen" maxlength="80" placeholder="Was suchst du?" autocomplete="off">
+      <button id="catalogClear" type="button" aria-label="Suche löschen">Löschen</button>
+    </form>
+    <div id="catalogCategories" class="catalogCategories" aria-label="Kategorien">
+      <button class="catalogChip" type="button" data-category="all" aria-pressed="true">Alle</button>
+      <button class="catalogChip" type="button" data-category="mode" aria-pressed="false">Mode</button>
+      <button class="catalogChip" type="button" data-category="tech" aria-pressed="false">Technik</button>
+      <button class="catalogChip" type="button" data-category="vintage" aria-pressed="false">Haus &amp; Vintage</button>
+      <button class="catalogChip" type="button" data-category="sport" aria-pressed="false">Freizeit &amp; Sport</button>
+      <button class="catalogChip" type="button" data-category="individual" aria-pressed="false">Einzelanzeigen</button>
+    </div>
+  </section>
+  <section aria-label="Angebote">
+    <div class="catalogToolbar">
+      <div class="catalogTabs" aria-label="Art der Angebote">
+        <button id="catalogItemsTab" class="catalogTab" type="button" aria-pressed="true">Artikel</button>
+        <button id="catalogShopsTab" class="catalogTab" type="button" aria-pressed="false">Stände</button>
+      </div>
+      <label class="catalogSort">Sortieren
+        <select id="catalogSort"><option value="new">Neueste zuerst</option><option value="low">Preis aufsteigend</option><option value="high">Preis absteigend</option><option value="name">Name A–Z</option></select>
+      </label>
+    </div>
+    <div id="catalogCount" class="catalogCount" role="status" aria-live="polite">Angebote werden geladen …</div>
+    <div id="catalogGrid" class="catalogGrid" aria-busy="true"></div>
+    <button id="catalogMore" class="catalogMore hidden" type="button">Mehr anzeigen</button>
+  </section>
+  <footer class="catalogFooter"><a href="sicherheit.html">Sicher handeln</a><a href="regeln.html">Basar-Regeln</a><a href="konto.html">Mein Konto</a></footer>
+</main>
+
+<section class="stage" aria-label="2D-Kartenansicht">
   <div id="viewport" class="mapViewport" aria-label="Virtueller DeinBasar">
     <div id="world" class="world">
       <div class="zone mode"></div><div class="zone tech"></div><div class="zone vintage"></div><div class="zone sport"></div>
@@ -202,7 +309,7 @@ button{color:inherit}.glass{
       <div id="proximity" class="proximity hidden"></div>
     </div>
   </div>
-</main>
+</section>
 
 <section class="hud glass" aria-label="Basar Navigation">
   <div class="searchRow">
@@ -246,7 +353,7 @@ button{color:inherit}.glass{
 <div class="tapHint">Klick auf den Weg = laufen · Stand anklicken = Sortiment öffnen</div>
 
 <div id="drawerShade" class="drawerShade"></div>
-<aside id="drawer" class="drawer" aria-label="Stand Details">
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName" aria-hidden="true" inert>
   <div class="drawerHead">
     <div class="drawerTop">
       <div id="drawerLogo" class="drawerLogo">D</div>
@@ -254,7 +361,7 @@ button{color:inherit}.glass{
         <div id="drawerName" class="drawerName">Stand</div>
         <div id="drawerMeta" class="drawerMeta"></div>
       </div>
-      <button id="closeDrawer" class="closeDrawer" type="button">✕</button>
+      <button id="closeDrawer" class="closeDrawer" type="button" aria-label="Standdetails schließen">✕</button>
     </div>
     <div id="drawerBadges" class="drawerBadges"></div>
   </div>
@@ -318,7 +425,7 @@ function makeFree(zone,slot){
 function renderMap(){
   const occupied=new Map();
   for(const s of shops){
-    if(Number(s.virtual_block||1)!==1)continue;
+    if(!s.virtual_slot||!s.virtual_district||Number(s.virtual_block||1)!==1)continue;
     const z=normZone(s),key=z+':'+Number(s.virtual_slot||1);occupied.set(key,s);
   }
   let html='';
@@ -346,7 +453,7 @@ function standCenter(s){
 function nearestShop(){
   let best=null;
   for(const s of shops){
-    if(Number(s.virtual_block||1)!==1)continue;
+    if(!s.virtual_slot||!s.virtual_district||Number(s.virtual_block||1)!==1)continue;
     const z=normZone(s);if(currentFilter!=='all'&&currentFilter!==z)continue;
     const p=standCenter(s),d=Math.hypot(px-p.x,py-p.y);
     if(!best||d<best.d)best={s,d,p};
@@ -399,8 +506,27 @@ function showFree(zone){
   $('drawerActions').innerHTML='<a class="action primary" href="haendler.html">Stand eröffnen</a><a class="action" href="regeln.html">Regeln ansehen</a>';
   $('drawerCount').textContent='';$('drawerProducts').innerHTML='<div class="emptyProducts">Nach der Einrichtung erscheinen deine freigegebenen Artikel direkt an deinem Stand.</div>';openDrawer();
 }
-function openDrawer(){$('drawer').classList.add('on');$('drawerShade').classList.add('on')}
-function closeDrawer(){$('drawer').classList.remove('on');$('drawerShade').classList.remove('on');drawerTarget=null}
+let drawerFocus=null;
+function openDrawer(){
+  drawerFocus=document.activeElement;
+  $('drawer').inert=false;$('drawer').setAttribute('aria-hidden','false');$('drawer').classList.add('on');$('drawerShade').classList.add('on');
+  document.body.style.overflow='hidden';$('closeDrawer').focus();
+}
+function closeDrawer(){
+  $('drawer').classList.remove('on');$('drawerShade').classList.remove('on');drawerTarget=null;document.body.style.overflow='';
+  if(drawerFocus&&drawerFocus.isConnected)drawerFocus.focus();else $('viewSwitch').focus();
+  $('drawer').inert=true;$('drawer').setAttribute('aria-hidden','true');drawerFocus=null;
+}
+document.addEventListener('keydown',e=>{
+  if(!$('drawer').classList.contains('on'))return;
+  if(e.key==='Escape'){e.preventDefault();closeDrawer();return}
+  if(e.key==='Tab'){
+    const nodes=[...$('drawer').querySelectorAll('a[href],button:not([disabled])')];if(!nodes.length)return;
+    const first=nodes[0],last=nodes[nodes.length-1];
+    if(e.shiftKey&&(document.activeElement===first||!$('drawer').contains(document.activeElement))){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&(document.activeElement===last||!$('drawer').contains(document.activeElement))){e.preventDefault();first.focus()}
+  }
+});
 $('closeDrawer').onclick=closeDrawer;$('drawerShade').onclick=closeDrawer;$('infoPoint').onclick=e=>{e.stopPropagation();openIndividual()};
 
 function applyFilter(f){
@@ -427,8 +553,8 @@ function doSearch(){
 function goResult(r){
   $('results').classList.add('hidden');
   if(r.type==='shop'){const p=standCenter(r.s);applyFilter(normZone(r.s));moveTo(p.x,p.y+120,true);setTimeout(()=>openShop(r.s),300);return}
-  if(r.x.shop_id&&shopById.has(r.x.shop_id)){const s=shopById.get(r.x.shop_id),p=standCenter(s);applyFilter(normZone(s));moveTo(p.x,p.y+120,true);setTimeout(()=>openShop(s),300);return}
-  applyFilter('individual');setTimeout(openIndividual,300);
+  const owner=shopById.get(r.x.shop_id);if(owner?.preview_pending){openShop(owner);return}
+  location.href='anzeige.html?id='+encodeURIComponent(r.x.id);
 }
 $('searchBtn').onclick=doSearch;$('search').onkeydown=e=>{if(e.key==='Enter')doSearch();if(e.key==='Escape')$('results').classList.add('hidden')};
 
@@ -457,7 +583,7 @@ $('zoomIn').onclick=()=>zoom(.1);$('zoomOut').onclick=()=>zoom(-.1);function hom
 $('home').onclick=home;$('homeMobile').onclick=home;
 document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>({up:()=>move(0,-75),down:()=>move(0,75),left:()=>move(-75,0),right:()=>move(75,0)}[b.dataset.move]()));
 window.addEventListener('keydown',e=>{
-  if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+  if(document.body.dataset.view!=='map'||$('drawer').classList.contains('on')||['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(document.activeElement?.tagName))return;
   const m={w:[0,-48],arrowup:[0,-48],s:[0,48],arrowdown:[0,48],a:[-48,0],arrowleft:[-48,0],d:[48,0],arrowright:[48,0]}[e.key.toLowerCase()];
   if(m){e.preventDefault();move(...m)}
 });
@@ -468,7 +594,104 @@ $('viewport').onpointerup=e=>{
   const r=$('viewport').getBoundingClientRect(),x=(e.clientX-r.left-tx)/scale,y=(e.clientY-r.top-ty)/scale;moveTo(x,y,true)
 };
 $('viewport').onpointercancel=()=>down=null;
-window.addEventListener('resize',()=>centerPlayer());
+window.addEventListener('resize',()=>{if(document.body.dataset.view==='map')centerPlayer()});
+
+
+/* Catalogue uses the existing public shop/listing data and existing detail routes. */
+let catalogMode='items',catalogCategory='all',catalogLimit=24,catalogState='loading';
+function categoryForItem(x){
+  const c=String(x.category||'').toLowerCase();
+  if(/mode|kleidung|schuh|schmuck|accessoire|fashion/.test(c))return 'mode';
+  if(/technik|elektr|computer|handy|gaming|smartphone|konsole/.test(c))return 'tech';
+  if(/sport|freizeit|fahrrad|outdoor|hobby|spielzeug/.test(c))return 'sport';
+  if(/haus|garten|möbel|vintage|samml|haushalt|antiqu|wohnen/.test(c))return 'vintage';
+  const shop=shopById.get(x.shop_id);return shop?normZone(shop):'vintage';
+}
+function catalogSearchText(values){return values.filter(Boolean).join(' ').toLocaleLowerCase('de-DE')}
+function catalogMatches(text,query){return query.split(/\s+/).every(word=>text.includes(word))}
+function catalogImage(url,alt,isShop=false){
+  const safe=DB.safeHttpUrl(url);
+  return safe?'<img src="'+DB.esc(safe)+'" alt="'+DB.esc(alt||'')+'" loading="lazy" decoding="async">':isShop?'<span class="catalogInitial">'+DB.esc((alt||'S').trim().charAt(0).toUpperCase()||'S')+'</span>':'<span>Kein Foto</span>';
+}
+function catalogItemCard(x){
+  const shop=shopById.get(x.shop_id),name=x.title||'Artikel',meta=[shop?.name||'Einzelanzeige',x.location].filter(Boolean).join(' · ');
+  return '<a class="catalogCard" href="anzeige.html?id='+encodeURIComponent(x.id)+'"><div class="catalogPic">'+catalogImage(x.image_urls?.[0],'')+'</div><div class="catalogCardBody"><div class="catalogPrice">'+DB.esc(x.price==null?'Preis auf Anfrage':euro(x.price))+'</div><div class="catalogName">'+DB.esc(name)+'</div><div class="catalogMeta">'+DB.esc(meta)+'</div><span class="catalogLink">Artikel ansehen →</span></div></a>';
+}
+function catalogShopCard(s){
+  const items=shopProducts.get(s.id)||[],name=s.name||'Stand',meta=[s.city,ZONES[normZone(s)].label].filter(Boolean).join(' · ');
+  const info=s.preview_pending?'Nur deine Vorschau':(s.is_commercial?'Händler':'Privater Stand')+((s.trader_verified||s.verified)?' · Verifiziert':'');
+  return '<button class="catalogCard" type="button" data-catalog-shop="'+DB.esc(s.id)+'"><div class="catalogPic shopPic">'+catalogImage(s.logo_url,name,true)+'</div><div class="catalogCardBody"><div class="catalogTag">'+DB.esc(info)+'</div><div class="catalogName">'+DB.esc(name)+'</div><div class="catalogMeta">'+DB.esc(meta)+'</div><div class="catalogMeta">'+items.length+(items.length===1?' Artikel':' Artikel')+'</div><span class="catalogLink">Stand ansehen →</span></div></button>';
+}
+function catalogReset(){
+  $('catalogSearch').value='';catalogCategory='all';catalogMode='items';catalogLimit=24;$('catalogSort').value='new';renderCatalog();$('catalogSearch').focus();
+}
+function renderCatalog(){
+  const grid=$('catalogGrid'),count=$('catalogCount'),more=$('catalogMore'),sort=$('catalogSort');
+  document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===catalogCategory)));
+  $('catalogItemsTab').setAttribute('aria-pressed',String(catalogMode==='items'));
+  $('catalogShopsTab').setAttribute('aria-pressed',String(catalogMode==='shops'));
+  $('catalogShopsTab').disabled=catalogCategory==='individual';
+  sort.querySelectorAll('option[value="low"],option[value="high"]').forEach(o=>o.disabled=catalogMode==='shops');
+  if(catalogMode==='shops'&&['low','high'].includes(sort.value))sort.value='new';
+  $('catalogClear').disabled=!$('catalogSearch').value;
+  more.classList.add('hidden');
+  grid.setAttribute('aria-busy',String(catalogState==='loading'));
+  if(catalogState==='loading'){count.textContent='Angebote werden geladen …';grid.innerHTML='';return}
+  if(catalogState==='error'){
+    count.textContent='Angebote konnten nicht geladen werden.';
+    grid.innerHTML='<div class="catalogEmpty"><h2>Verbindung unterbrochen</h2><p>Bitte versuche es erneut.</p><button class="catalogReset" id="catalogRetry" type="button">Erneut laden</button></div>';
+    $('catalogRetry').onclick=()=>{catalogState='loading';renderCatalog();load()};return;
+  }
+  const q=$('catalogSearch').value.trim().toLocaleLowerCase('de-DE');
+  const matchedShops=shops.filter(s=>(catalogCategory==='all'||catalogCategory===normZone(s))&&catalogMatches(catalogSearchText([s.name,s.city,s.postal_code,s.description,...(s.categories||[])]),q));
+  const matchedItems=listings.filter(x=>{
+    const shop=shopById.get(x.shop_id);
+    if(shop?.preview_pending)return false;
+    const inCategory=catalogCategory==='all'||(catalogCategory==='individual'?!x.shop_id:categoryForItem(x)===catalogCategory);
+    return inCategory&&catalogMatches(catalogSearchText([x.title,x.category,x.location,shop?.name,shop?.city]),q);
+  });
+  $('catalogItemsTab').textContent='Artikel ('+matchedItems.length+')';
+  $('catalogShopsTab').textContent='Stände ('+matchedShops.length+')';
+  const rows=catalogMode==='items'?matchedItems:matchedShops;
+  const byName=(a,b)=>String(a.title||a.name||'').localeCompare(String(b.title||b.name||''),'de');
+  rows.sort((a,b)=>{
+    if(sort.value==='name')return byName(a,b);
+    if(sort.value==='low'||sort.value==='high'){
+      if(a.price==null)return b.price==null?byName(a,b):1;if(b.price==null)return -1;
+      return (sort.value==='low'?1:-1)*(Number(a.price)-Number(b.price))||byName(a,b);
+    }
+    return (Date.parse(b.created_at||b.updated_at)||0)-(Date.parse(a.created_at||a.updated_at)||0)||byName(a,b);
+  });
+  count.textContent=rows.length+(catalogMode==='items'?(rows.length===1?' Artikel':' Artikel'):(rows.length===1?' Stand':' Stände'));
+  grid.innerHTML=rows.slice(0,catalogLimit).map(catalogMode==='items'?catalogItemCard:catalogShopCard).join('');
+  if(!rows.length){
+    grid.innerHTML='<div class="catalogEmpty"><h2>Keine passenden '+(catalogMode==='items'?'Artikel':'Stände')+'</h2><p>'+(q||catalogCategory!=='all'?'Ändere deine Suche oder wähle eine andere Kategorie.':'Hier erscheinen neue Angebote, sobald sie verfügbar sind.')+'</p><button id="catalogReset" type="button" class="catalogReset">Alle Angebote anzeigen</button></div>';
+    $('catalogReset').onclick=catalogReset;
+  }
+  if(rows.length>catalogLimit){more.classList.remove('hidden');more.textContent='Mehr anzeigen ('+(rows.length-catalogLimit)+' weitere)'}
+  grid.querySelectorAll('[data-catalog-shop]').forEach(b=>b.onclick=()=>openShop(shopById.get(b.dataset.catalogShop)));
+}
+function setCatalogView(view){
+  document.body.dataset.view=view;
+  $('viewSwitch').textContent=view==='map'?'Shop-Übersicht':'2D-Karte';
+  $('viewSwitch').setAttribute('aria-pressed',String(view==='map'));
+  if(view==='map'){
+    window.scrollTo(0,0);applyFilter(catalogCategory);centerPlayer();
+  }else renderCatalog();
+}
+$('viewSwitch').onclick=()=>setCatalogView(document.body.dataset.view==='catalog'?'map':'catalog');
+$('catalogSearch').addEventListener('input',()=>{catalogLimit=24;renderCatalog()});
+$('catalogSearchForm').onsubmit=e=>{e.preventDefault();renderCatalog()};
+$('catalogClear').onclick=()=>{$('catalogSearch').value='';catalogLimit=24;renderCatalog();$('catalogSearch').focus()};
+$('catalogCategories').addEventListener('click',e=>{
+  const b=e.target.closest('[data-category]');if(!b)return;catalogCategory=b.dataset.category;catalogLimit=24;
+  if(catalogCategory==='individual')catalogMode='items';renderCatalog();
+});
+$('catalogItemsTab').onclick=()=>{catalogMode='items';catalogLimit=24;renderCatalog()};
+$('catalogShopsTab').onclick=()=>{catalogMode='shops';catalogLimit=24;renderCatalog()};
+$('catalogSort').onchange=()=>{catalogLimit=24;renderCatalog()};
+$('catalogMore').onclick=()=>{catalogLimit+=24;renderCatalog()};
+renderCatalog();
 
 async function load(){
   $('statusText').textContent='Stände werden geladen …';
@@ -477,7 +700,7 @@ async function load(){
       api('/rest/v1/public_shops?select=id,owner_id,name,description,city,postal_code,categories,logo_url,verified,trader_verified,rating,rating_count,is_commercial,virtual_district,virtual_block,virtual_slot,updated_at&order=virtual_block.asc,virtual_slot.asc&limit=120'),
       api('/rest/v1/listings?status=in.(active,reserved)&select=id,shop_id,title,price,location,image_urls,category,seller_kind,created_at&order=created_at.desc&limit=600')
     ]);
-    shops=(s||[]).filter(x=>x.virtual_slot&&x.virtual_district);listings=l||[];
+    shops=s||[];listings=l||[];
     if(DB.token()){
       try{
         const me=await DB.user();
@@ -501,9 +724,9 @@ async function load(){
     }
     shopById=new Map(shops.map(x=>[x.id,x]));shopProducts=new Map();
     for(const x of listings){if(!x.shop_id)continue;if(!shopProducts.has(x.shop_id))shopProducts.set(x.shop_id,[]);shopProducts.get(x.shop_id).push(x)}
-    renderMap();$('statusText').textContent=shops.length+' Stände · '+listings.length+' Artikel';$('liveDot').classList.add('live');
-  }catch(e){console.error(e);$('statusText').textContent='Basar konnte gerade nicht vollständig geladen werden';renderMap()}
-  scale=Math.max(minScale(),window.innerWidth<700?.55:.68);centerPlayer()
+    renderMap();$('statusText').textContent=shops.length+' Stände · '+listings.length+' Artikel';$('liveDot').classList.add('live');catalogState='ready';renderCatalog();
+  }catch(e){console.error(e);$('statusText').textContent='Basar konnte gerade nicht vollständig geladen werden';catalogState='error';renderCatalog();renderMap()}
+  scale=Math.max(minScale(),window.innerWidth<700?.55:.68);if(document.body.dataset.view==='map')centerPlayer()
 }
 load();
 </script>
